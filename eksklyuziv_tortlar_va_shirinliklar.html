@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksklyuziv Tortlar | Shirin Lahzalar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FFFBF5;
+            --primary-color: #8D493A;
+            --secondary-color: #D0B8A8;
+            --accent-color: #DFD3C3;
+            --text-dark: #432C23;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .price-card {
+            background: white;
+            border: 1px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(141, 73, 58, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Shirin Uyg'unlik (Warm Neutrals & Cocoa) -->
+    <!-- Application Structure Plan: 
+         Ilova foydalanuvchi yo'lini (User Journey) hisobga olgan holda 4 ta asosiy blokdan tashkil topgan:
+         1. Hero Section (Kirish): Brendning estetik va emotsional qiymatini ko'rsatish.
+         2. Comparison (Muammo): Chart.js orqali do'kon tortlari va bizning tortlar orasidagi sifat farqini vizuallashtirish.
+         3. Features (Yechim): Nega aynan bizning xizmat ekanligini interaktiv kartochkalar orqali tushuntirish.
+         4. Interaction & Action (Narx): Foydalanuvchiga narxni chamalash imkonini beruvchi interaktiv kalkulyator va to'g'ridan-to'g'ri aloqa tugmasi.
+         Bu struktura foydalanuvchini zeriktirmaydi va bosqichma-bosqich ishonchni shakllantiradi. -->
+    
+    <!-- Visualization & Content Choices:
+         - Kirish -> Emotsional rasm va sarlavha -> Foydalanuvchi e'tiborini tortish.
+         - Muammo -> Radar Chart (Chart.js) -> Do'kon tortlari (Sun'iy, monoton) va Bizning tortlar (Tabiiy, eksklyuziv) solishtiruvi.
+         - Yechim -> Grid Layout & Interaction -> Tabiiy masalliqlar va tezkor yetkazib berishning afzalliklari.
+         - Narx/CTA -> Interaktiv Kalkulyator (JS) -> Mijozning ishtirokini oshirish va darhol buyurtmaga undash.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-bold tracking-tight text-[#8D493A]">SHIRIN LAHZALAR</div>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide uppercase">
+                <a href="#kirish" class="nav-link">Kirish</a>
+                <a href="#muammo" class="nav-link">Farqimiz</a>
+                <a href="#yechim" class="nav-link">Xususiyatlar</a>
+                <a href="#buyurtma" class="nav-link">Buyurtma</a>
+            </div>
+            <a href="tel:+998909310015" class="bg-[#8D493A] text-white px-5 py-2 rounded-full text-sm hover:bg-[#70392d] transition-colors">
+                Bog'lanish
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Section 1: Kirish -->
+        <section id="kirish" class="pt-40 pb-20 px-6 min-h-screen flex flex-col items-center justify-center text-center">
+            <div class="max-w-4xl fade-in">
+                <span class="text-[#D0B8A8] font-semibold tracking-[0.2em] uppercase text-sm mb-4 block">Eksklyuziv Tortlar San'ati</span>
+                <h1 class="text-5xl md:text-7xl mb-8 leading-tight">Bayramingizni betakror ta'm bilan bezang.</h1>
+                <p class="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    Biz faqat sarxil masalliqlardan, individual dizaynga ega shirinliklar tayyorlab, hayotingizdagi muhim daqiqalarga haqiqiy quvonch ulashamiz.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#buyurtma" class="px-10 py-4 bg-[#8D493A] text-white rounded-lg font-bold shadow-lg hover:shadow-xl transition-all">
+                        Buyurtma Berish
+                    </a>
+                    <a href="#muammo" class="px-10 py-4 border-2 border-[#8D493A] text-[#8D493A] rounded-lg font-bold hover:bg-[#8D493A]/5 transition-all">
+                        Batafsil Ma'lumot
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Muammo Tavsifi -->
+        <section id="muammo" class="py-24 px-6 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl mb-6">Nega oddiy tortlar kutganingizdek chiqmaydi?</h2>
+                        <p class="text-gray-600 mb-6 text-lg">
+                            Do'konlardagi tortlar ko'pincha monoton va o'ta shirin bo'ladi. Ular ommaviy ishlab chiqarilganligi sababli, ta'm va sifatda individuallik yetishmaydi.
+                        </p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400">✕</span>
+                                <span>Sifatsiz va sun'iy masalliqlar qo'shilishi.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400">✕</span>
+                                <span>Zalvorli va kechikadigan yetkazib berish xizmati.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400">✕</span>
+                                <span>Kayfiyatni buzuvchi standart dizaynlar.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#FFFBF5] p-8 rounded-3xl">
+                        <h3 class="text-center mb-6 font-semibold">Sifat va Ta'm Solishtiruvi</h3>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                        <p class="text-xs text-center mt-4 text-gray-500 italic">*Ma'lumotlar mijozlar so'rovnomasi asosida shakllantirilgan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Yechim Tavsifi -->
+        <section id="yechim" class="py-24 px-6">
+            <div class="max-w-6xl mx-auto text-center mb-16">
+                <h2 class="text-4xl mb-4">Bizning Mukammal Yechimimiz</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto italic">Sizning istaklaringizni haqiqatga aylantiramiz.</p>
+            </div>
+            <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+                <div class="p-10 rounded-2xl border border-[#D0B8A8]/30 bg-white text-center hover:bg-[#8D493A]/5 transition-colors group">
+                    <div class="text-4xl mb-6 group-hover:scale-110 transition-transform">🌿</div>
+                    <h3 class="text-xl mb-4 font-bold">Tabiiy Masalliqlar</h3>
+                    <p class="text-gray-600">Hech qanday sun'iy bo'yoq va aromatizatorlarsiz, faqat tabiiy qaymoq va mevalardan foydalanamiz.</p>
+                </div>
+                <div class="p-10 rounded-2xl border border-[#D0B8A8]/30 bg-white text-center hover:bg-[#8D493A]/5 transition-colors group">
+                    <div class="text-4xl mb-6 group-hover:scale-110 transition-transform">🎨</div>
+                    <h3 class="text-xl mb-4 font-bold">Individual Dizayn</h3>
+                    <p class="text-gray-600">Siz istagan shakl, rang va mavzuda eksklyuziv dekoratsiya yaratamiz. Har bir tort - san'at asari.</p>
+                </div>
+                <div class="p-10 rounded-2xl border border-[#D0B8A8]/30 bg-white text-center hover:bg-[#8D493A]/5 transition-colors group">
+                    <div class="text-4xl mb-6 group-hover:scale-110 transition-transform">🚚</div>
+                    <h3 class="text-xl mb-4 font-bold">Xavfsiz Yetkazib Berish</h3>
+                    <p class="text-gray-600">Maxsus sovutgichli qadoqlarda mahsulotni o'z vaqtida va shikastsiz manzilingizga yetkazamiz.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Narx va Keyingi Qadam -->
+        <section id="buyurtma" class="py-24 px-6 bg-[#8D493A] text-white rounded-t-[3rem]">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl mb-4">Narxni Hisoblash va Buyurtma</h2>
+                    <p class="text-white/70">O'zingizga kerakli tort parametrlarini tanlang</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 items-start">
+                    <div class="bg-white text-gray-800 p-10 rounded-3xl shadow-2xl">
+                        <div class="mb-8">
+                            <label class="block text-sm font-bold mb-4">Tort vazni (kg): <span id="weightVal" class="text-[#8D493A]">2</span></label>
+                            <input type="range" id="weight" min="1" max="10" step="0.5" value="2" class="w-full accent-[#8D493A]">
+                        </div>
+                        <div class="mb-8">
+                            <label class="block text-sm font-bold mb-4">Dizayn Murakkabligi:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="setComplexity(1)" id="c1" class="comp-btn py-2 px-4 rounded-lg border border-gray-200 hover:bg-gray-100">Oddiy</button>
+                                <button onclick="setComplexity(1.5)" id="c2" class="comp-btn py-2 px-4 rounded-lg border border-gray-200 bg-[#8D493A] text-white">Murakkab</button>
+                                <button onclick="setComplexity(2)" id="c3" class="comp-btn py-2 px-4 rounded-lg border border-gray-200 hover:bg-gray-100">Premium</button>
+                            </div>
+                        </div>
+                        <div class="pt-6 border-t border-gray-100">
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-gray-500 text-sm">Taxminiy narx:</p>
+                                    <h4 class="text-3xl font-bold text-[#8D493A]"><span id="totalPrice">300,000</span> UZS</h4>
+                                </div>
+                                <p class="text-[10px] text-right max-w-[150px] text-gray-400 uppercase leading-tight">Narx yakuniy hisob-kitob vaqtida o'zgarishi mumkin</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-center h-full">
+                        <div class="space-y-8">
+                            <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm">
+                                <h3 class="text-2xl mb-4 font-bold">Keyingi Qadamlar:</h3>
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-8 h-8 rounded-full bg-white text-[#8D493A] flex items-center justify-center font-bold">1</div>
+                                        <p>Tugmani bosing va konsultatsiya oling.</p>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-8 h-8 rounded-full bg-white text-[#8D493A] flex items-center justify-center font-bold">2</div>
+                                        <p>Dizayn va ta'mni tasdiqlang.</p>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-8 h-8 rounded-full bg-white text-[#8D493A] flex items-center justify-center font-bold">3</div>
+                                        <p>Belgilangan vaqtda tortingizni qabul qiling.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="tel:+998909310015" class="block text-center py-5 bg-white text-[#8D493A] rounded-2xl text-xl font-bold hover:scale-[1.02] transition-transform">
+                                📞 Hozir bog'lanish: +998 90 931 00 15
+                            </a>
+                            <p class="text-center text-white/60 text-sm italic">Bepul konsultatsiya va tort tanlashda yordam beramiz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-6 text-center text-gray-500 text-sm border-t border-gray-100">
+        <p>© 2024 Shirin Lahzalar. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        // State Management
+        let state = {
+            weight: 2,
+            complexity: 1.5,
+            basePricePerKg: 100000
+        };
+
+        // Chart.js Implementation
+        const initChart = () => {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Sifat', 'Tabiiylik', 'Dizayn', 'Sarxillik', 'Eksklyuzivlik'],
+                    datasets: [{
+                        label: 'Do\'kon Tortlari',
+                        data: [40, 30, 45, 50, 20],
+                        backgroundColor: 'rgba(208, 184, 168, 0.2)',
+                        borderColor: '#D0B8A8',
+                        pointBackgroundColor: '#D0B8A8',
+                        borderWidth: 1
+                    }, {
+                        label: 'Bizning Tortlar',
+                        data: [95, 100, 90, 98, 95],
+                        backgroundColor: 'rgba(141, 73, 58, 0.3)',
+                        borderColor: '#8D493A',
+                        pointBackgroundColor: '#8D493A',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 10, family: 'Inter' }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+
+        // Calculator Logic
+        const weightInput = document.getElementById('weight');
+        const weightDisplay = document.getElementById('weightVal');
+        const priceDisplay = document.getElementById('totalPrice');
+
+        const calculatePrice = () => {
+            const total = state.weight * state.basePricePerKg * state.complexity;
+            priceDisplay.innerText = total.toLocaleString();
+        };
+
+        weightInput.addEventListener('input', (e) => {
+            state.weight = parseFloat(e.target.value);
+            weightDisplay.innerText = state.weight;
+            calculatePrice();
+        });
+
+        window.setComplexity = (val) => {
+            state.complexity = val;
+            
+            // UI updates for buttons
+            document.querySelectorAll('.comp-btn').forEach(btn => {
+                btn.classList.remove('bg-[#8D493A]', 'text-white');
+                btn.classList.add('hover:bg-gray-100');
+            });
+
+            if(val === 1) document.getElementById('c1').classList.add('bg-[#8D493A]', 'text-white');
+            if(val === 1.5) document.getElementById('c2').classList.add('bg-[#8D493A]', 'text-white');
+            if(val === 2) document.getElementById('c3').classList.add('bg-[#8D493A]', 'text-white');
+
+            calculatePrice();
+        };
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            calculatePrice();
+        });
+    </script>
+</body>
+</html>
